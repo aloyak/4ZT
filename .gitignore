@@ -1,5 +1,6 @@
 .vscode/
 
+scout/
 build/
 profiling/
 
@@ -11,3 +12,7 @@ TODO.md
 
 build-debug/
 build-release/
+
+cmake/nlohmann.cmake
+cmake/sdl3.cmake
+cmake/imgui.cmake

@@ -16,4 +16,3 @@ find_package(Vulkan REQUIRED)
 
 add_subdirectory(raytracer)
 add_subdirectory(standalone)
-add_subdirectory(scout)
