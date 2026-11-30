@@ -29,6 +29,17 @@ This repository contains the following projects:
 
 Compiling requires CMake 4.0 and a C++20 compatible compiler, as well as the slang shader compiler. The rest of the dependencies are included with cmake's FetchContent modules. All features are tested on Fedora 45
 
+## Demo Usage 
+
+The demo application (the `standalone` project) can be controlled with command line arguments. The following command line arguments are available:
+
+```
+--help: Show this help message
+--demo <index>: Select a demo scene to render (1 to 4 or 0 for ALL)
+--gpu <device_index>: Use GPU for rendering (default is AUTO)
+--cpu <num_threads>: Use CPU for rendering (default is 4 threads)
+```
+
 ## Comparison
 Side by side with Blender Cycles (Blender 5.2.3 LTS)
 

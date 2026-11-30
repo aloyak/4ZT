@@ -6,7 +6,7 @@ enum class Backend { CPU, Vulkan, HIPRT };
 
 struct Settings {
     // General
-    Backend backend = Backend::CPU;
+    Backend backend = Backend::Vulkan;
     
     int samplesPerPixel = 100; // SSAA
     int maxDepth = 50;

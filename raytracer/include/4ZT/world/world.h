@@ -16,6 +16,14 @@ public:
     World() = default;
     ~World() = default;
 
+    // makes the world movable but not copyable, since it owns unique_ptrs
+    World(World&&) = default;
+    World& operator=(World&&) = default;
+
+    // makes the world non-copyable
+    World(const World&) = delete;
+    World& operator=(const World&) = delete;
+
     void Add(std::unique_ptr<Object> obj) {
         m_objects.push_back(std::move(obj));
     }
