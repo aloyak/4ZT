@@ -10,16 +10,17 @@
 #include "parser.h"
 
 void ShowHelp() {
-    std::printf("4ZT DEMO HELP");
+    std::printf("4ZT Help\n");
+    std::printf("Usage: ./4ZT [options]\n");
+    std::printf("Options:\n");
+    std::printf("  --help: Show this help message\n");
+    std::printf("  --demo <index>: Select a demo scene to render (1 to 4 or 0 for ALL)\n");
+    std::printf("  --gpu <device_index>: Use GPU for rendering (default is AUTO)\n");
+    std::printf("  --cpu <num_threads>: Use CPU for rendering (default is 4 threads)\n");
 }
 
 FourZT::Settings GetEngineSettings(Parser parser) {
     FourZT::Settings settings;
-
-    if (parser.HasArgument("--help")) {
-        ShowHelp();
-        return settings;
-    } 
     
     // FIX DEFAULT ARGUMENTS
     if (parser.HasArgument("--cpu")) {
@@ -302,6 +303,11 @@ int main(int argc, char** argv) {
     Parser parser(argc, argv);
     FourZT::Settings settings = GetEngineSettings(parser);
     
+    if (parser.HasArgument("--help")) {
+        ShowHelp();
+        return 0;
+    } 
+
     if (!parser.HasArgument("--demo")) {
         RunDemoCornellBox(settings);
         return 0;
